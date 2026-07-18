@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Divyansh Garg · Portfolio</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a12;
+      color: #f0f0f0;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== COLOR PALETTE ===== */
+    :root {
+      --bg-primary: #0a0a12;
+      --bg-secondary: #111128;
+      --bg-card: #16163a;
+      --text-primary: #f0f0ff;
+      --text-secondary: #b8b8e0;
+      --gradient-1: #6c3ce0;
+      --gradient-2: #3c9ce0;
+      --gradient-3: #6c5ce7;
+      --accent-gradient: linear-gradient(135deg, #6c3ce0, #3c9ce0, #6c5ce7);
+      --accent-glow: rgba(108, 60, 224, 0.4);
+      --border-color: #2a2a5a;
+    }
+
+    /* ----- SPLASH OVERLAY ----- */
+    #splash-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(ellipse at center, #16163a 0%, #0a0a12 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+      padding: 20px;
+    }
+
+    #splash-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-item {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin: 4px 0;
+      text-align: center;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .splash-item.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .splash-item .splash-label {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: var(--accent-gradient);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      text-shadow: 0 0 60px var(--accent-glow);
+    }
+
+    .splash-item .splash-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    .splash-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      opacity: 0.15;
+    }
+    .splash-glow.g1 { width: 500px; height: 500px; background: #6c3ce0; top: -150px; left: -150px; opacity: 0.12; }
+    .splash-glow.g2 { width: 600px; height: 600px; background: #3c9ce0; bottom: -200px; right: -200px; opacity: 0.10; }
+    .splash-glow.g3 { width: 350px; height: 350px; background: rgba(255,255,255,0.06); top: 50%; left: 50%; transform: translate(-50%, -50%); filter: blur(120px); }
+
+    /* ===== SPLASH TYPOGRAPHY ===== */
+    #splash-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: var(--accent-gradient);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s ease-in-out infinite;
+      padding: 0 10px;
+      text-align: center;
+      max-width: 100%;
+      word-break: keep-all;
+      letter-spacing: 4px;
+    }
+
+    #splash-title .char {
+      display: inline-block;
+      margin: 0 2px;
+    }
+
+    #splash-title .space {
+      display: inline-block;
+      width: 0.5em;
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1.1em;
+      background: #6c5ce7;
+      margin-left: 4px;
+      animation: blink 0.8s step-end infinite;
+      vertical-align: text-bottom;
+      -webkit-text-fill-color: initial;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* ----- MAIN SITE ----- */
+    #main-site { opacity: 0; transition: opacity 1s ease; }
+    #main-site.visible { opacity: 1; }
+
+    /* ----- NAVBAR ----- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-gradient);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--accent-gradient);
+      padding: 8px 20px;
+      border-radius: 30px;
+      color: #fff !important;
+      font-weight: 600;
+    }
+    .nav-cta:hover { opacity: 0.85; transform: scale(1.02); }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      padding: 140px 0 80px;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .hero-content h1 .highlight {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-content h2 {
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      opacity: 0.85;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--accent-glow);
+    }
+
+    .btn-outline {
+      border: 2px solid #6c3ce0;
+      color: #6c3ce0;
+    }
+    .btn-outline:hover {
+      background: var(--accent-gradient);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    /* ===== ANIMATED IMAGE BOX ===== */
+    .animated-image-box {
+      width: 100%;
+      max-width: 400px;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      transition: all 0.4s ease;
+      background: #0a0a18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .animated-image-box::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 26px;
+      padding: 3px;
+      background: var(--accent-gradient);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.4;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .animated-image-box:hover {
+      border-color: #6c3ce0;
+      transform: scale(1.02);
+      box-shadow: 0 20px 60px rgba(108, 60, 224, 0.25);
+    }
+
+    .animated-image-box:hover::before {
+      opacity: 0.9;
+    }
+
+    .animated-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: imageFloat 6s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    .animated-image-box:hover img {
+      transform: scale(1.05);
+    }
+
+    .image-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      text-align: center;
+      padding: 20px;
+      z-index: 0;
+      background: var(--bg-card);
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .image-fallback i {
+      font-size: 4rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes imageFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-12px) scale(1.02); }
+    }
+
+    .animated-image-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(108, 60, 224, 0.15), transparent 70%);
+      pointer-events: none;
+      animation: glowPulse 4s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    .shimmer-line {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      transform: skewX(-25deg);
+      animation: shimmerSlide 5s ease-in-out infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes shimmerSlide {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    .particle-orb {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-gradient);
+      opacity: 0.6;
+      z-index: 1;
+      pointer-events: none;
+      filter: blur(1px);
+      animation: orbitParticle 8s linear infinite;
+    }
+
+    .particle-orb:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; width: 12px; height: 12px; opacity: 0.4; }
+    .particle-orb:nth-child(2) { bottom: 15%; right: 12%; animation-delay: -2s; width: 10px; height: 10px; opacity: 0.5; }
+    .particle-orb:nth-child(3) { top: 20%; right: 20%; animation-delay: -4s; width: 6px; height: 6px; opacity: 0.7; }
+    .particle-orb:nth-child(4) { bottom: 30%; left: 15%; animation-delay: -6s; width: 14px; height: 14px; opacity: 0.3; }
+
+    @keyframes orbitParticle {
+      0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+      25% { transform: translate(20px, -30px) scale(1.3); opacity: 0.8; }
+      50% { transform: translate(-10px, -50px) scale(0.8); opacity: 0.5; }
+      75% { transform: translate(30px, -20px) scale(1.5); opacity: 0.9; }
+      100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+    }
+
+    .animated-image-box .border-rotate {
+      position: absolute;
+      inset: -3px;
+      border-radius: 26px;
+      padding: 3px;
+      background: conic-gradient(from 0deg, transparent, #6c3ce0, transparent, #3c9ce0, transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0.3;
+      animation: borderSpin 6s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes borderSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: -10px;
+      right: -10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 12px 20px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+      animation: float 4s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    .floating-badge i {
+      font-size: 1.8rem;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ----- SECTIONS ----- */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    /* ----- EXPERIENCE ----- */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 30px;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+
+    .exp-card:hover::before { transform: scaleX(1); }
+    .exp-card:hover {
+      border-color: #6c3ce0;
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 12px 40px rgba(108, 60, 224, 0.15);
+    }
+
+    .exp-card .company {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .exp-card .role { font-size: 1.4rem; font-weight: 600; margin: 8px 0 4px; }
+    .exp-card .date { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 16px; display: block; }
+    .exp-card ul { padding-left: 20px; list-style: disc; color: var(--text-secondary); }
+    .exp-card ul li { margin-bottom: 6px; }
+
+    /* ----- SKILLS ----- */
+    .skills-wrapper {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      color: var(--text-secondary);
+      cursor: default;
+    }
+
+    .skill-tag:hover {
+      background: var(--accent-gradient);
+      color: #fff;
+      border-color: #6c3ce0;
+      transform: scale(1.08) rotate(-1deg);
+      box-shadow: 0 8px 25px var(--accent-glow);
+    }
+
+    /* ----- INFO GRID ----- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px 30px;
+      transition: all 0.4s ease;
+    }
+
+    .info-card:hover {
+      border-color: #6c3ce0;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .info-card h3 i {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .info-card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .info-card ul li i {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      width: 20px;
+    }
+
+    /* ----- CONTACT ----- */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px;
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .contact-box:hover {
+      border-color: #6c3ce0;
+      box-shadow: 0 0 40px rgba(108, 60, 224, 0.05);
+    }
+
+    .contact-box .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .contact-box .info-item i {
+      width: 40px;
+      height: 40px;
+      background: rgba(108, 60, 224, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: 0.3s;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .contact-box .info-item:hover i {
+      background: var(--bg-card);
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .contact-box .info-item a { color: var(--text-secondary); transition: 0.2s; }
+    .contact-box .info-item a:hover { color: #6c5ce7; }
+
+    /* ===== GMAIL DIRECT LINK ===== */
+    .gmail-link {
+      color: var(--text-secondary);
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .gmail-link:hover {
+      color: #6c5ce7;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: var(--bg-secondary);
+      padding: 50px 0 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-grid h4 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-grid p, .footer-grid a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 2;
+    }
+    .footer-grid a:hover { color: #6c5ce7; }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 992px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-content p { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .contact-box { grid-template-columns: 1fr; text-align: center; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .animated-image-box { max-width: 300px; margin: 0 auto; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+        background: var(--bg-secondary);
+        padding: 30px;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+
+      .hero-content h1 { font-size: 2.5rem; }
+      .hero-content h2 { font-size: 1.5rem; }
+      .section-title { font-size: 2.2rem; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .floating-badge { display: none; }
+
+      .splash-item .splash-label { font-size: 2.2rem; }
+      #splash-title { font-size: 2.2rem; min-height: 3.5rem; }
+      .animated-image-box { max-width: 250px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 120px 0 60px; }
+      .hero-content h1 { font-size: 2rem; }
+      .hero-content h2 { font-size: 1.2rem; }
+      .splash-item .splash-label { font-size: 1.8rem; }
+      #splash-title { font-size: 1.8rem; min-height: 3rem; }
+      .animated-image-box { max-width: 200px; }
+    }
+
+    /* ----- AOS overrides ----- */
+    [data-aos] { pointer-events: none; }
+    [data-aos].aos-animate { pointer-events: auto; }
+  </style>
+</head>
+<body>
+
+<!-- ===== SPLASH OVERLAY ===== -->
+<div id="splash-overlay">
+  <div class="splash-glow g1"></div>
+  <div class="splash-glow g2"></div>
+  <div class="splash-glow g3"></div>
+
+  <div class="splash-item" id="hello-item">
+    <div class="splash-label">Hello</div>
+  </div>
+
+  <div class="splash-item" id="welcome-item">
+    <div class="splash-label" style="font-size:3.2rem;">Welcome</div>
+    <div class="splash-sub"> ✦ to my world ✦</div>
+  </div>
+
+  <div class="splash-item" id="typing-item">
+    <div id="splash-title"></div>
+    <div class="splash-sub">✦ Portfolio ✦</div>
+  </div>
+</div>
+
+<!-- ===== MAIN SITE ===== -->
+<div id="main-site">
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Divyansh's Portfolio</div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home" data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content" data-aos="fade-right" data-aos-delay="200">
+          <span class="section-tag">Welcome</span>
+          <h1>
+            I'm <span class="highlight">Divyansh Garg</span>
+          </h1>
+          <h2>Accounts Executive</h2>
+          <p>Detail-oriented professional with 2.5+ years in accounting operations, GST & TDS compliance, and financial reporting.</p>
+          <div class="hero-buttons">
+            <a href="Divyansh_CV.pdf" class="btn btn-primary" data-aos="zoom-in" data-aos-delay="400" download>Download Resume</a>
+            <a href="#contact" class="btn btn-outline" data-aos="zoom-in" data-aos-delay="500">Contact Me</a>
+          </div>
+        </div>
+        <div class="hero-image" data-aos="fade-left" data-aos-delay="300">
+          <!-- ANIMATED IMAGE BOX -->
+          <div class="animated-image-box">
+            <!-- Rotating border -->
+            <div class="border-rotate"></div>
+            <!-- Shimmer line -->
+            <div class="shimmer-line"></div>
+            <!-- Orbiting particles -->
+            <div class="particle-orb"></div>
+            <div class="particle-orb"></div>
+            <div class="particle-orb"></div>
+            <div class="particle-orb"></div>
+
+            <!-- ===== YOUR IMAGE - Use.webp ===== -->
+            <img src="Use.webp" alt="Divyansh Garg" />
+
+            <!-- Fallback text shown if image fails to load -->
+            <div class="image-fallback">
+              <i class="fas fa-user-circle"></i>
+              <span>Divyansh Garg</span>
+              <span style="font-size: 0.8rem; opacity: 0.6;">Loading image...</span>
+            </div>
+          </div>
+          <div class="floating-badge">
+            <i class="fas fa-certificate"></i>
+            <div><strong>2.5+</strong> Years Experience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" data-aos="fade-up" data-aos-duration="800">
+    <div class="container">
+      <span class="section-tag">Experience</span>
+      <h2 class="section-title" data-aos="fade-right">Where I've Worked</h2>
+      <div class="exp-grid">
+        <div class="exp-card" data-aos="flip-up" data-aos-delay="100">
+          <span class="company">GKB Eyecare Pvt. Ltd.</span>
+          <div class="role">Accounts Executive</div>
+          <span class="date"><i class="far fa-calendar-alt"></i> Mar 2026 – Present</span>
+          <ul>
+            <li>Prepared invoices, E-Way Bills and Delivery Challans.</li>
+            <li>Preparing monthly GST & TDS reports.</li>
+            <li>Maintained financial records and documentation.</li>
+            <li>Supported month-end closing and reporting.</li>
+            <li>Ensured compliance with accounting procedures.</li>
+          </ul>
+        </div>
+        <div class="exp-card" data-aos="flip-up" data-aos-delay="200">
+          <span class="company">Technoflex India Pvt. Ltd.</span>
+          <div class="role">Accountant</div>
+          <span class="date"><i class="far fa-calendar-alt"></i> 2 Years</span>
+          <ul>
+            <li>Processed invoices and maintained financial records.</li>
+            <li>Prepared accounting reports.</li>
+            <li>Verified accounting documents and transaction accuracy.</li>
+            <li>Supported daily accounting operations.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" data-aos="fade-up" data-aos-duration="800">
+    <div class="container">
+      <span class="section-tag">Skills</span>
+      <h2 class="section-title" data-aos="fade-right">Tech & Professional Stack</h2>
+      <div class="skills-wrapper" data-aos="zoom-in" data-aos-delay="100">
+        <span class="skill-tag">Financial Accounting</span>
+        <span class="skill-tag">Tally Prime</span>
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">Accounts Payable</span>
+        <span class="skill-tag">GST & TDS Reporting</span>
+        <span class="skill-tag">Invoicing</span>
+        <span class="skill-tag">E-Way Bill</span>
+        <span class="skill-tag">Month-End Closing</span>
+        <span class="skill-tag">Record Management</span>
+        <span class="skill-tag">MS Word / PowerPoint</span>
+        <span class="skill-tag">Analytical Thinking</span>
+        <span class="skill-tag">Team Collaboration</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Time Management</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" data-aos="fade-up" data-aos-duration="800">
+    <div class="container">
+      <span class="section-tag">Education & Credentials</span>
+      <h2 class="section-title" data-aos="fade-right">My Background</h2>
+      <div class="info-grid">
+        <div class="info-card" data-aos="flip-left" data-aos-delay="100">
+          <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+          <ul>
+            <li><i class="fas fa-check-circle"></i> <strong>B.Com</strong> – 2025 <span style="color: var(--text-secondary);">| 64%</span></li>
+            <li><i class="fas fa-check-circle"></i> <strong>Senior Secondary (XII)</strong> <span style="color: var(--text-secondary);">| 80%</span></li>
+            <li><i class="fas fa-check-circle"></i> <strong>Secondary (X)</strong> <span style="color: var(--text-secondary);">| 77%</span></li>
+          </ul>
+        </div>
+        <div class="info-card" data-aos="flip-right" data-aos-delay="200">
+          <h3><i class="fas fa-certificate"></i> Certifications</h3>
+          <ul>
+            <li><i class="fas fa-trophy"></i> Tally Prime</li>
+            <li><i class="fas fa-trophy"></i> Microsoft Excel</li>
+          </ul>
+          <div style="margin-top: 24px;">
+            <h4 style="color: var(--text-primary); font-size: 1rem; margin-bottom: 8px;"><i class="fas fa-language" style="background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;"></i> Languages</h4>
+            <ul>
+              <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #6c3ce0;"></i> English – Professional Working</li>
+              <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #6c3ce0;"></i> Hindi – Native</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="info-card" style="margin-top:30px;" data-aos="fade-up" data-aos-delay="300">
+        <p style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Professional Summary</strong> – Detail-oriented Accounts Executive with 2.5+ years of experience in accounting operations, GST & TDS compliance, invoicing, financial reporting, and documentation. Proficient in Tally Prime and Microsoft Excel with strong attention to accuracy, compliance, and operational efficiency.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-aos="fade-up" data-aos-duration="800">
+    <div class="container">
+      <span class="section-tag">Contact</span>
+      <h2 class="section-title" data-aos="fade-right">Let's Connect</h2>
+      <div class="contact-box" data-aos="zoom-in" data-aos-delay="100">
+        <div>
+          <!-- ===== GMAIL LINK - OPENS GMAIL DIRECTLY ===== -->
+          <div class="info-item" data-aos="fade-right" data-aos-delay="150">
+            <i class="fas fa-envelope"></i>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=divyanshgarg420@gmail.com" target="_blank" class="gmail-link">
+              divyanshgarg420@gmail.com
+            </a>
+          </div>
+          <div class="info-item" data-aos="fade-right" data-aos-delay="250">
+            <i class="fas fa-phone-alt"></i>
+            <a href="tel:+918439726438">+91 8439726438</a>
+          </div>
+          <div class="info-item" data-aos="fade-right" data-aos-delay="350">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Bulandshahr, UP</span>
+          </div>
+          <div class="info-item" style="gap: 20px; flex-wrap: wrap;" data-aos="fade-right" data-aos-delay="450">
+            <a href="https://www.linkedin.com/in/divyansh-garg-2b4303371?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" style="color: var(--text-secondary);"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.instagram.com/divyansh_garg_?igsh=MTk4MmR2cHBrMjl2bw==" target="_blank" style="color: var(--text-secondary);"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://wa.me/918439726438?text=Hello%20Divyansh!%20I%20came%20from%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you." target="_blank" style="color: var(--text-secondary);"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-cta" data-aos="fade-left" data-aos-delay="200">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=divyanshgarg420@gmail.com" target="_blank" class="btn btn-primary" style="width: 100%; text-align: center;">
+            <i class="fas fa-paper-plane"></i> Email Me
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 12px;">Available for new opportunities</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer data-aos="fade-up" data-aos-duration="600">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Divyansh Garg</h4>
+          <p>Accounts Executive with 2.5+ years of experience in accounting, compliance, and financial reporting.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=divyanshgarg420@gmail.com" target="_blank">divyanshgarg420@gmail.com</a></li>
+            <li><a href="tel:+918439726438">+91 8439726438</a></li>
+            <li><a href="https://wa.me/918439726438?text=Hello%20Divyansh!%20I%20came%20from%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you." target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year"></span> Divyansh Garg. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  (function() {
+    // --- AOS init ---
+    AOS.init({
+      duration: 800,
+      once: false,
+      mirror: true,
+      offset: 50
+    });
+
+    // --- DOM refs ---
+    const overlay = document.getElementById('splash-overlay');
+    const mainSite = document.getElementById('main-site');
+    const splashTitle = document.getElementById('splash-title');
+
+    // --- Sound plays only once per browser session ---
+    let soundPlayed = false;
+
+    // Check if sound was already played in this session
+    if (sessionStorage.getItem('welcomeSoundPlayed') === 'true') {
+      soundPlayed = true;
+      // If sound was already played, open portfolio immediately
+      overlay.classList.add('hidden');
+      mainSite.classList.add('visible');
+      AOS.refresh();
+    }
+
+    // --- Play welcome sound with normal male voice ---
+    function playWelcomeSound() {
+      if (soundPlayed) return;
+      if (!('speechSynthesis' in window)) {
+        // If speech synthesis not supported, open portfolio after delay
+        setTimeout(function() {
+          overlay.classList.add('hidden');
+          mainSite.classList.add('visible');
+          AOS.refresh();
+        }, 2000);
+        return;
+      }
+
+      try {
+        // Cancel any ongoing speech
+        window.speechSynthesis.cancel();
+
+        // Create the utterance
+        const utterance = new SpeechSynthesisUtterance();
+        utterance.text = "Hey, welcome to Divyansh Garg portfolio";
+        utterance.rate = 1.0; // Normal speed
+        utterance.pitch = 0.7; // Normal male voice
+        utterance.volume = 1;
+
+        // Get all available voices
+        const voices = window.speechSynthesis.getVoices();
+        
+        // Find a normal male voice
+        let selectedVoice = null;
+        
+        // Preferred normal male voices
+        const preferredVoiceNames = [
+          'David', 'Microsoft David', 'Alex', 'Fred', 'Daniel', 'Ralph'
+        ];
+        
+        // First try to find a preferred male voice
+        for (const preferredName of preferredVoiceNames) {
+          for (const voice of voices) {
+            if (voice.name.includes(preferredName) && 
+                !voice.name.includes('Google') && 
+                voice.lang.startsWith('en')) {
+              selectedVoice = voice;
+              break;
+            }
+          }
+          if (selectedVoice) break;
+        }
+        
+        // If no preferred voice found, find any English male voice
+        if (!selectedVoice) {
+          for (const voice of voices) {
+            if (voice.lang.startsWith('en') && 
+                !voice.name.includes('Google') &&
+                (voice.name.toLowerCase().includes('male') || 
+                 voice.name.toLowerCase().includes('david') ||
+                 voice.name.toLowerCase().includes('alex') ||
+                 voice.name.toLowerCase().includes('fred'))) {
+              selectedVoice = voice;
+              break;
+            }
+          }
+        }
+        
+        // If still no voice, use any English voice (except Google)
+        if (!selectedVoice) {
+          for (const voice of voices) {
+            if (voice.lang.startsWith('en') && !voice.name.includes('Google')) {
+              selectedVoice = voice;
+              break;
+            }
+          }
+        }
+        
+        // If still no voice, use any available voice
+        if (!selectedVoice && voices.length > 0) {
+          selectedVoice = voices[0];
+        }
+        
+        if (selectedVoice) {
+          utterance.voice = selectedVoice;
+        }
+
+        // Set up event handlers
+        utterance.onend = function() {
+          soundPlayed = true;
+          // Save to sessionStorage so sound won't play again in this session
+          sessionStorage.setItem('welcomeSoundPlayed', 'true');
+          // Open portfolio after sound completes
+          overlay.classList.add('hidden');
+          mainSite.classList.add('visible');
+          AOS.refresh();
+        };
+
+        utterance.onerror = function() {
+          soundPlayed = true;
+          sessionStorage.setItem('welcomeSoundPlayed', 'true');
+          // Open portfolio even if sound fails
+          overlay.classList.add('hidden');
+          mainSite.classList.add('visible');
+          AOS.refresh();
+        };
+
+        // Start speaking
+        window.speechSynthesis.speak(utterance);
+        soundPlayed = true;
+        
+        // Safety fallback: if sound doesn't complete within 5 seconds, force open
+        setTimeout(function() {
+          if (!overlay.classList.contains('hidden')) {
+            sessionStorage.setItem('welcomeSoundPlayed', 'true');
+            overlay.classList.add('hidden');
+            mainSite.classList.add('visible');
+            AOS.refresh();
+          }
+        }, 5000);
+        
+      } catch (e) {
+        console.log('Speech synthesis error:', e);
+        soundPlayed = true;
+        sessionStorage.setItem('welcomeSoundPlayed', 'true');
+        // Open portfolio if sound fails
+        overlay.classList.add('hidden');
+        mainSite.classList.add('visible');
+        AOS.refresh();
+      }
+    }
+
+    // --- Force play sound with voice loading ---
+    function forcePlaySound() {
+      if (soundPlayed) return;
+      if (!('speechSynthesis' in window)) {
+        setTimeout(function() {
+          overlay.classList.add('hidden');
+          mainSite.classList.add('visible');
+          AOS.refresh();
+        }, 1500);
+        return;
+      }
+      
+      // Cancel any pending speech
+      window.speechSynthesis.cancel();
+      
+      // Try to play with available voices
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length > 0) {
+        playWelcomeSound();
+      } else {
+        // Wait for voices to load
+        window.speechSynthesis.onvoiceschanged = function() {
+          if (!soundPlayed) {
+            playWelcomeSound();
+          }
+        };
+        // Also try again after a short delay
+        setTimeout(function() {
+          if (!soundPlayed) {
+            playWelcomeSound();
+          }
+        }, 500);
+        // Ultimate fallback
+        setTimeout(function() {
+          if (!soundPlayed) {
+            soundPlayed = true;
+            sessionStorage.setItem('welcomeSoundPlayed', 'true');
+            overlay.classList.add('hidden');
+            mainSite.classList.add('visible');
+            AOS.refresh();
+          }
+        }, 3000);
+      }
+    }
+
+    // --- Typing effect with proper word spacing ---
+    function typeText(text, element, speed = 70) {
+      return new Promise((resolve) => {
+        let index = 0;
+        element.innerHTML = '';
+
+        function type() {
+          if (index < text.length) {
+            const char = text.charAt(index);
+            const span = document.createElement('span');
+            span.className = 'char';
+            
+            if (char === ' ') {
+              span.className = 'space';
+              span.innerHTML = '&nbsp;';
+            } else {
+              span.textContent = char;
+            }
+            
+            element.appendChild(span);
+            index++;
+            
+            const delayTime = char === ' ' ? speed * 0.5 : speed;
+            setTimeout(type, delayTime);
+          } else {
+            const cursor = document.createElement('span');
+            cursor.className = 'typing-cursor';
+            element.appendChild(cursor);
+            resolve();
+          }
+        }
+        type();
+      });
+    }
+
+    // --- Show splash items sequentially ---
+    async function runSplashSequence() {
+      const helloItem = document.getElementById('hello-item');
+      const welcomeItem = document.getElementById('welcome-item');
+      const typingItem = document.getElementById('typing-item');
+
+      helloItem.classList.add('visible');
+      await delay(600);
+
+      welcomeItem.classList.add('visible');
+      await delay(600);
+
+      typingItem.classList.add('visible');
+      await delay(400);
+
+      await typeText('Divyansh Garg', splashTitle, 80);
+
+      // Sound will trigger the overlay hide when it ends
+    }
+
+    function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    // --- Init ---
+    async function init() {
+      // Start splash sequence
+      await runSplashSequence();
+      
+      // Only play sound if not already played in this session
+      if (!sessionStorage.getItem('welcomeSoundPlayed')) {
+        // Play sound immediately after typing completes
+        setTimeout(function() {
+          forcePlaySound();
+        }, 300);
+      } else {
+        // If sound already played, open portfolio after a short delay
+        setTimeout(function() {
+          overlay.classList.add('hidden');
+          mainSite.classList.add('visible');
+          AOS.refresh();
+        }, 1000);
+      }
+    }
+
+    init();
+
+    // --- Mobile menu ---
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+        });
+      });
+    }
+
+    // --- Footer year ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Re-trigger AOS on resize ---
+    window.addEventListener('resize', () => {
+      AOS.refresh();
+    });
+
+  })();
+</script>
+</body>
+</html>
